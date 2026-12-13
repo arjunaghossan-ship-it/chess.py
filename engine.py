@@ -266,8 +266,11 @@ class GameState:
         offsets = [(-1, -1), (-1, 0), (-1, 1), (0, -1),
                    (0, 1), (1, -1), (1, 0), (1, 1)]
         self.get_stepping_moves(r, c, offsets, moves)
-        
+
     def get_castle_moves(self, r, c, moves):
+        # Pengaman wajib: Rokade hanya sah jika Raja masih berdiri di posisi awalnya (kolom 4)
+        if c != 4 or (self.white_to_move and r != 7) or (not self.white_to_move and r != 0):
+            return
         if self.square_under_attack(r, c):
             return
         # Rokade Sisi Raja (Kingside / kanan)
